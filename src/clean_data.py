@@ -62,9 +62,8 @@ _TAG_RE = re.compile(r"<[^>]+>")
 _WS_RE = re.compile(r"\s+")
 
 
-# --------------------------------------------------------------------------- #
+
 # Step 0: download
-# --------------------------------------------------------------------------- #
 def download_raw(force: bool = False) -> None:
     """Download the raw CSVs into data/raw/ if they are not there yet."""
     RAW_DIR.mkdir(parents=True, exist_ok=True)
@@ -77,9 +76,9 @@ def download_raw(force: bool = False) -> None:
         urllib.request.urlretrieve(url, dest)
 
 
-# --------------------------------------------------------------------------- #
+
 # Text helpers
-# --------------------------------------------------------------------------- #
+
 def clean_text(value) -> str:
     """Remove HTML, decode entities, collapse whitespace."""
     if pd.isna(value):
@@ -112,9 +111,8 @@ def make_match_key(row: pd.Series) -> str:
     return _WS_RE.sub(" ", key).strip()
 
 
-# --------------------------------------------------------------------------- #
 # Load + clean
-# --------------------------------------------------------------------------- #
+
 def load_raw() -> tuple[pd.DataFrame, pd.DataFrame]:
     med = pd.read_csv(RAW_DIR / "medicine.csv", dtype=str)
     gen = pd.read_csv(RAW_DIR / "generic.csv", dtype=str)
@@ -190,9 +188,8 @@ def build_clean_table(med: pd.DataFrame, gen: pd.DataFrame) -> tuple[pd.DataFram
     return df, stats
 
 
-# --------------------------------------------------------------------------- #
 # Validation
-# --------------------------------------------------------------------------- #
+
 def validate(df: pd.DataFrame) -> list[str]:
     problems = []
     for c in ("brand", "generic", "match_key"):
